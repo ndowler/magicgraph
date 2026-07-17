@@ -1,0 +1,300 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-playfair);
+  --font-heading: var(--font-playfair);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-rune: var(--rune);
+  --color-rune-foreground: var(--rune-foreground);
+  --color-arcane: var(--arcane);
+  --color-arcane-glow: var(--arcane-glow);
+  --color-mana-w: var(--mana-w);
+  --color-mana-u: var(--mana-u);
+  --color-mana-b: var(--mana-b);
+  --color-mana-r: var(--mana-r);
+  --color-mana-g: var(--mana-g);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---------- Light mode (kept for shadcn compatibility; app defaults to dark) ---------- */
+:root {
+  --background: oklch(0.985 0.004 120);
+  --foreground: oklch(0.2 0.02 170);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 170);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 170);
+  --primary: oklch(0.5 0.12 155);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.94 0.01 150);
+  --secondary-foreground: oklch(0.24 0.02 170);
+  --muted: oklch(0.94 0.008 150);
+  --muted-foreground: oklch(0.45 0.02 165);
+  --accent: oklch(0.94 0.02 155);
+  --accent-foreground: oklch(0.24 0.04 160);
+  --destructive: oklch(0.58 0.22 25);
+  --border: oklch(0.88 0.012 150);
+  --input: oklch(0.88 0.012 150);
+  --ring: oklch(0.5 0.12 155 / 50%);
+
+  --rune: oklch(0.74 0.13 80);
+  --rune-foreground: oklch(0.2 0.02 170);
+  --arcane: oklch(0.5 0.12 155);
+  --arcane-glow: oklch(0.5 0.12 155 / 35%);
+
+  --mana-w: oklch(0.92 0.06 90);
+  --mana-u: oklch(0.62 0.18 250);
+  --mana-b: oklch(0.32 0.02 170);
+  --mana-r: oklch(0.62 0.22 25);
+  --mana-g: oklch(0.62 0.16 145);
+
+  --chart-1: oklch(0.55 0.13 155);
+  --chart-2: oklch(0.6 0.16 250);
+  --chart-3: oklch(0.7 0.14 80);
+  --chart-4: oklch(0.62 0.15 45);
+  --chart-5: oklch(0.6 0.2 25);
+
+  --radius: 0.75rem;
+  --sidebar: oklch(0.97 0.008 150);
+  --sidebar-foreground: oklch(0.2 0.02 170);
+  --sidebar-primary: oklch(0.5 0.12 155);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.94 0.02 155);
+  --sidebar-accent-foreground: oklch(0.24 0.04 160);
+  --sidebar-border: oklch(0.88 0.012 150);
+  --sidebar-ring: oklch(0.5 0.12 155 / 50%);
+}
+
+/* ---------- Dark mode (default) — Card Table ---------- */
+.dark {
+  /* deep charcoal with a faint green cast, like a dim card room — never pure black */
+  --background: oklch(0.16 0.012 170);
+  --foreground: oklch(0.95 0.01 150);
+  --card: oklch(0.21 0.018 170);
+  --card-foreground: oklch(0.95 0.01 150);
+  --popover: oklch(0.21 0.02 170);
+  --popover-foreground: oklch(0.95 0.01 150);
+
+  /* felt green */
+  --primary: oklch(0.64 0.13 155);
+  --primary-foreground: oklch(0.13 0.02 170);
+
+  --secondary: oklch(0.27 0.02 170);
+  --secondary-foreground: oklch(0.95 0.01 150);
+  --muted: oklch(0.26 0.018 170);
+  --muted-foreground: oklch(0.72 0.02 160);
+  --accent: oklch(0.3 0.045 160);
+  --accent-foreground: oklch(0.95 0.01 150);
+  --destructive: oklch(0.65 0.21 25);
+
+  --border: oklch(0.95 0.01 150 / 8%);
+  --input: oklch(0.95 0.01 150 / 12%);
+  --ring: oklch(0.64 0.13 155 / 55%);
+
+  --rune: oklch(0.78 0.12 80);
+  --rune-foreground: oklch(0.16 0.015 170);
+  --arcane: oklch(0.64 0.13 155);
+  --arcane-glow: oklch(0.64 0.13 155 / 35%);
+
+  /* MTG mana identity */
+  --mana-w: oklch(0.94 0.06 90);
+  --mana-u: oklch(0.68 0.16 250);
+  --mana-b: oklch(0.32 0.02 170);
+  --mana-r: oklch(0.66 0.22 25);
+  --mana-g: oklch(0.62 0.16 145);
+
+  --chart-1: oklch(0.68 0.14 155);
+  --chart-2: oklch(0.7 0.16 250);
+  --chart-3: oklch(0.78 0.12 80);
+  --chart-4: oklch(0.68 0.15 45);
+  --chart-5: oklch(0.7 0.22 25);
+
+  --sidebar: oklch(0.19 0.015 170);
+  --sidebar-foreground: oklch(0.95 0.01 150);
+  --sidebar-primary: oklch(0.64 0.13 155);
+  --sidebar-primary-foreground: oklch(0.13 0.02 170);
+  --sidebar-accent: oklch(0.3 0.045 160);
+  --sidebar-accent-foreground: oklch(0.95 0.01 150);
+  --sidebar-border: oklch(0.95 0.01 150 / 8%);
+  --sidebar-ring: oklch(0.64 0.13 155 / 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(ellipse 80rem 50rem at 12% -10%, oklch(0.55 0.09 160 / 0.07), transparent 60%),
+      radial-gradient(ellipse 70rem 40rem at 92% 110%, oklch(0.72 0.1 80 / 0.05), transparent 60%),
+      radial-gradient(ellipse 100% 70% at 50% 100%, oklch(0 0 0 / 0.35), transparent 75%);
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2 {
+    font-family: var(--font-display, var(--font-sans));
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---------- Arcane utility classes ---------- */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display, var(--font-sans));
+  }
+
+  /* hairline gold rule with a faint glow on either side */
+  .rune-divider {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.78 0.12 80 / 0.55) 35%,
+      oklch(0.78 0.12 80 / 0.55) 65%,
+      transparent
+    );
+  }
+  .rune-divider::before,
+  .rune-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: oklch(0.78 0.12 80 / 0.7);
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 8px oklch(0.78 0.12 80 / 0.6);
+  }
+  .rune-divider::before { left: calc(50% - 60px); }
+  .rune-divider::after  { left: calc(50% + 56px); }
+
+  /* felt-green glow for primary CTAs */
+  .glow-arcane {
+    box-shadow:
+      0 0 0 1px oklch(0.64 0.13 155 / 0.35),
+      0 8px 24px -8px oklch(0.64 0.13 155 / 0.45);
+  }
+
+  /* card hover */
+  .glow-card-hover {
+    box-shadow:
+      0 0 0 1px oklch(0.64 0.13 155 / 0.3),
+      0 14px 40px -12px oklch(0.64 0.13 155 / 0.45),
+      0 0 60px -20px oklch(0.78 0.12 80 / 0.25);
+  }
+
+  .border-rune {
+    border-color: oklch(0.78 0.12 80 / 0.35);
+  }
+
+  /* chapter heading — gold small caps tracking */
+  .chapter-title {
+    font-family: var(--font-display, var(--font-sans));
+    color: oklch(0.78 0.12 80 / 0.95);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+}
+
+/* ---------- Cinematic hero ---------- */
+
+/* drifting rows of card art behind the landing hero */
+@keyframes marquee-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee-left {
+  animation: marquee-drift 110s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-drift 140s linear infinite reverse;
+}
+
+/* dark veil that keeps hero text readable over art */
+.hero-veil {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, oklch(0.16 0.012 170 / 0.92), oklch(0.16 0.012 170 / 0.55) 60%, transparent 100%),
+    linear-gradient(180deg, oklch(0.16 0.012 170 / 0.85), oklch(0.16 0.012 170 / 0.35) 35%, oklch(0.16 0.012 170 / 0.4) 65%, oklch(0.16 0.012 170) 100%);
+}
+
+/* bottom-heavy scrim for art banners (deck hero, deck tiles) */
+.banner-scrim {
+  background: linear-gradient(
+    180deg,
+    oklch(0.14 0.012 170 / 0.25),
+    oklch(0.14 0.012 170 / 0.45) 45%,
+    oklch(0.14 0.012 170 / 0.92) 100%
+  );
+}
+
+/* Card grid entrance animation */
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+.animate-card-appear {
+  opacity: 0;
+  animation: card-appear 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-appear { animation: none; opacity: 1; }
+  * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
