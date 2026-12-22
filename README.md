@@ -189,4 +189,4 @@ Magic: The Gathering is © Wizards of the Coast. This project is unofficial fan 
 
 ## License
 
-No license file is included yet. Add one before publishing or distributing.
+Code is [MIT](LICENSE). Card data, images and names belong to their owners, listed above.
