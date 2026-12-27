@@ -12,9 +12,9 @@ from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
 import aiosqlite
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
 
 from src.db.connection import DB_PATH
 
@@ -93,7 +93,7 @@ async def get_current_user(
     try:
         payload = _decode_token(credentials.credentials)
         user_id = int(payload["sub"])
-    except (JWTError, KeyError, ValueError) as exc:
+    except (jwt.InvalidTokenError, KeyError, ValueError) as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token",
@@ -121,7 +121,7 @@ async def get_optional_user(
     try:
         payload = _decode_token(credentials.credentials)
         user_id = int(payload["sub"])
-    except (JWTError, KeyError, ValueError):
+    except (jwt.InvalidTokenError, KeyError, ValueError):
         return None
 
     cursor = await db.execute(
