@@ -41,7 +41,7 @@ For the full roadmap, graph schema, and phased build plan, see [ROADMAP.md](ROAD
 ### 1. Clone and install Python dependencies
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/ndowler/magicgraph.git
 cd magicgraph
 python -m venv .venv
 
@@ -150,7 +150,7 @@ magicgraph/
 | `POST` | `/deck/synergy-map` | Synergy graph data |
 | `POST` | `/deck/export` | Export to external formats |
 | `POST` | `/deck/chat` | AI deck assistant |
-| `POST` | `/register`, `/login` | User auth |
+| `POST` | `/auth/register`, `/auth/login` | User auth |
 | `GET` | `/decks` | List saved decks (auth) |
 
 Interactive docs: [http://localhost:8000/docs](http://localhost:8000/docs) when the API is running.

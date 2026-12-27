@@ -95,7 +95,7 @@ async def _call_claude(messages: list[dict[str, str]]) -> dict:
     for msg in messages:
         api_messages.append({"role": msg["role"], "content": msg["content"]})
 
-    async with httpx.AsyncClient(timeout=30.0) as client:
+    async with httpx.AsyncClient(timeout=60.0) as client:
         resp = await client.post(
             "https://api.anthropic.com/v1/messages",
             headers={
@@ -104,8 +104,10 @@ async def _call_claude(messages: list[dict[str, str]]) -> dict:
                 "content-type": "application/json",
             },
             json={
-                "model": "claude-sonnet-4-20250514",
-                "max_tokens": 1024,
+                "model": "claude-sonnet-5-6",
+                # Thinking is always on for this model and counts toward max_tokens.
+                "max_tokens": 4096,
+                "output_config": {"effort": "low"},
                 "system": SYSTEM_PROMPT,
                 "messages": api_messages,
             },
@@ -118,7 +120,14 @@ async def _call_claude(messages: list[dict[str, str]]) -> dict:
         )
 
     data = resp.json()
-    text = data["content"][0]["text"]
+    if data.get("stop_reason") in ("refusal", "max_tokens"):
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Claude did not finish its answer: {data['stop_reason']}",
+        )
+
+    # A response can start with thinking blocks, so pick the text by type.
+    text = "".join(b["text"] for b in data["content"] if b["type"] == "text")
 
     text = text.strip()
     if text.startswith("```"):
